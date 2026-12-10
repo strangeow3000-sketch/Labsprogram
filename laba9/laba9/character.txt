@@ -1,1 +1,0 @@
-name|class|maxHealth|level|experience|gold|strength|defense

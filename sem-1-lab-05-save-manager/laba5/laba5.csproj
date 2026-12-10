@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="index.json;saves/*.json" CopyToPublishDirectory="PreserveNewest" />
+    <InitialSave Include="index.json;saves/*.json" />
+  </ItemGroup>
+
+  <Target Name="CopyInitialSaves" AfterTargets="Build" Condition="!Exists('$(OutDir)index.json')">
+    <Copy SourceFiles="@(InitialSave)"
+          DestinationFiles="@(InitialSave->'$(OutDir)%(Identity)')" />
+  </Target>
+
+</Project>
