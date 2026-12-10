@@ -6,7 +6,7 @@ public class Program
 {
     public static void Main()
     {
-        string[] lines = File.ReadAllLines("event_server.log");
+        string[] lines = File.ReadAllLines(Path.Combine(AppContext.BaseDirectory, "event_server.log"));
         Console.WriteLine(BuildReport(lines));
     }
     public static string BuildReport(string[] lines)
@@ -33,12 +33,12 @@ public class Program
             {
                 break;
             }
-            if (isEventRunning)
+            if (!isEventRunning)
             {
                 continue;
             }
             if (line.Contains("[Warning]")) warnings++;
-            if (line.Contains("[error]")) error++;
+            if (line.Contains("[Error]")) error++;
             
             if (line.Contains("объявлены победителями события"))
             {
