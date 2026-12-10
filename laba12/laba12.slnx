@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="laba12/laba12.csproj" />
+  <Project Path="unitest12/unitest12.csproj" />
+</Solution>
